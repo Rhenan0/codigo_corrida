@@ -1,0 +1,33 @@
+body {
+    background: #0f0f0f;
+}
+
+.admin-header {
+    background: #1a1a1a;
+}
+
+.card-admin {
+    background: #1a1a1a;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card-admin:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(230,57,70,0.3);
+}
+
+.titulo {
+    color: #e63946;
+    text-shadow: 0 0 10px rgba(230,57,70,0.4);
+}
+
+.tabela-admin {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: #e63946;
+    color: black;
+}

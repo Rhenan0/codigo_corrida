@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirmar Corrida</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background:#0f0f0f;
+            color:white;
+        }
+
+        .card-corrida{
+            background:#1a1a1a;
+            border-radius:15px;
+            overflow:hidden;
+        }
+
+        .logo-evento{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <div class="card card-corrida shadow-lg">
+
+        <!-- LOGO DA CORRIDA -->
+        <img src="{{ url_for('static', filename=evento.image) }}" class="logo-evento">
+
+        <div class="p-4">
+
+            <h2 class="text-danger">{{ evento.name }}</h2>
+
+            <p>📅 {{ evento.date }}</p>
+            <p>📍 {{ evento.city }}</p>
+            <p>🏁 {{ evento.location }}</p>
+
+            <hr>
+
+            <h5>Escolha sua distância</h5>
+
+           <form action="/inscricao/{{ evento.id }}" method="GET">
+
+<select name="distance_id" class="form-select mb-3">
+
+{% for d in distancias %}
+<option value="{{ d.id }}">
+{{ d.name }} - R$ {{ d.price }}
+</option>
+{% endfor %}
+
+</select>
+
+<button class="btn btn-danger w-100">
+Confirmar corrida
+</button>
+
+</form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

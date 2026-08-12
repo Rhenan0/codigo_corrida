@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Meus Pedidos - SprintZone</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand logo me-4" href="/">
+                Sprint<span class="zone">Zone</span>
+            </a>
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item me-3">
+                    <a class="nav-link" href="/#eventos">Eventos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/meus-pedidos">Meus Pedidos</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+<div class="container" style="padding-top:100px;padding-bottom:60px;">
+
+<h2 class="text-danger mb-4">📦 Meus Pedidos</h2>
+
+<form method="POST" action="/meus-pedidos" class="mb-4" style="max-width:400px;">
+
+<input type="text" name="cpf" placeholder="Digite seu CPF"
+class="form-control mb-2" required>
+
+<button class="btn btn-danger">
+Buscar inscrições
+</button>
+
+</form>
+
+{% if runners %}
+
+<table class="table table-dark text-center">
+
+<thead>
+<tr>
+<th>Nome</th>
+<th>Distância</th>
+<th>Nº Peito</th>
+<th>Status</th>
+<th>Ações</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for r in runners %}
+
+<tr>
+
+<td>{{ r.name }}</td>
+
+<td>{{ r.distance.name }}</td>
+
+<td>{{ r.bib_number }}</td>
+
+<td>
+
+{% if r.paid %}
+<span class="badge bg-success">Pago</span>
+{% else %}
+<span class="badge bg-warning text-dark">Pendente</span>
+{% endif %}
+
+</td>
+
+<td>
+<a href="/confirmacao/{{ r.id }}" class="btn btn-sm btn-outline-light">Ver detalhes</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% elif busca_feita %}
+
+<p>Nenhuma inscrição encontrada para esse CPF.</p>
+
+{% else %}
+
+<p>Digite seu CPF acima para ver suas inscrições.</p>
+
+{% endif %}
+
+</div>
+    <!-- ================= FOOTER ================= -->
+    <footer class="text-center py-4 bg-black">
+        <small>© 2026 SprintZone - Todos os direitos reservados</small>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Ranking - SprintZone</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand logo me-4" href="/">
+                Sprint<span class="zone">Zone</span>
+            </a>
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item me-3">
+                    <a class="nav-link" href="/#eventos">Eventos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/meus-pedidos">Meus Pedidos</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+<div class="container" style="padding-top:100px;padding-bottom:60px;">
+    <h2 class="text-center text-danger mb-4">🏆 Ranking Geral</h2>
+
+    <table class="table table-dark table-striped text-center">
+        <thead>
+            <tr>
+                <th>Posição</th>
+                <th>Nome</th>
+                <th>Distância</th>
+                <th>Tempo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in ranking %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ r.name }}</td>
+                <td>{{ r.distance.name }}</td>
+                <td>{{ r.time }} min</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">Ainda não há tempos registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="text-center">
+        <a href="/" class="btn btn-outline-light">Voltar</a>
+    </div>
+</div>
+    <!-- ================= FOOTER ================= -->
+    <footer class="text-center py-4 bg-black">
+        <small>© 2026 SprintZone - Todos os direitos reservados</small>
+    </footer>
+
+</body>
+</html>

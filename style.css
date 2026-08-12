@@ -1,0 +1,391 @@
+body {
+    background: #0f0f0f;
+    color: white;
+    padding-top: 70px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+}
+
+/* LOGO */
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.zone {
+    color: #ff3c00;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px rgba(255,60,0,0.5); }
+    to   { text-shadow: 0 0 25px rgba(255,60,0,1); }
+}
+
+/* HERO */
+.hero {
+    height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('/static/hero.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+}
+
+.hero-sub {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+/* ANIMAÇÃO TEXTO */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s forwards;
+}
+
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+.delay-3 { animation-delay: 0.9s; }
+.delay-4 { animation-delay: 1.2s; }
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* BOTÃO HERO */
+.btn-hero {
+    background: linear-gradient(45deg, #ff0000, #ff6600);
+    border: none;
+    font-weight: bold;
+    padding: 12px 35px;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.btn-hero:hover {
+    transform: scale(1.08);
+}
+
+/* SEÇÃO */
+.section-dark {
+    background: #141414;
+}
+
+.section-title {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* BUSCA */
+.busca-premium {
+    border-radius: 40px;
+    padding: 14px 20px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: white;
+}
+
+.busca-premium:focus {
+    border-color: #ff3c00;
+    box-shadow: 0 0 15px rgba(255,60,0,0.4);
+}
+
+/* CARD EVENTO */
+.card-evento {
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.card-evento:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 40px rgba(255,0,0,0.5);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+}
+
+/* BUSCA TOPO */
+.busca-top {
+    border-radius: 40px;
+    padding: 10px 20px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: white;
+    max-width: 400px;
+    transition: 0.3s;
+}
+
+.busca-top:focus {
+    border-color: #ff3c00;
+    box-shadow: 0 0 15px rgba(255,60,0,0.4);
+}
+
+/* FILTROS NAVBAR */
+.filtro-select,
+.filtro-date {
+    border-radius: 30px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: white;
+    transition: 0.3s;
+    max-width: 160px;
+}
+
+.filtro-select:focus,
+.filtro-date:focus {
+    border-color: #ff3c00;
+    box-shadow: 0 0 10px rgba(255,60,0,0.4);
+}
+
+/* Ajuste responsivo */
+@media (max-width: 991px) {
+    .busca-top,
+    .filtro-select,
+    .filtro-date {
+        margin-bottom: 10px;
+    }
+}
+
+/* SEARCH PREMIUM */
+.search-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #1a1a1a;
+    border-radius: 40px;
+    padding: 8px 15px;
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.search-box:hover {
+    border-color: #ff3c00;
+    box-shadow: 0 0 15px rgba(255,60,0,0.2);
+}
+
+.search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 8px;
+}
+
+.search-icon {
+    margin-right: 10px;
+    opacity: 0.6;
+}
+
+.filter-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.3s;
+}
+
+.filter-btn:hover {
+    opacity: 1;
+    color: #ff3c00;
+}
+
+/* FILTROS AVANÇADOS */
+.filtros-container {
+    border-bottom: 1px solid #222;
+}
+
+.filtro-select,
+.filtro-date {
+    background: #1a1a1a;
+    border-radius: 30px;
+    border: 1px solid #333;
+    color: white;
+    max-width: 220px;
+}
+
+.filtro-select:focus,
+.filtro-date:focus {
+    border-color: #ff3c00;
+    box-shadow: 0 0 10px rgba(255,60,0,0.3);
+}
+
+/* BOTÃO CADASTRAR EVENTO */
+.btn-evento-topo {
+    background: linear-gradient(45deg, #c40000, #ff1e1e);
+    color: white;
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-weight: 600;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.btn-evento-topo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255,0,0,0.4);
+}
+
+/* LINK CONTATO */
+.contato-link {
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+.contato-link:hover {
+    color: #ff3c00 !important;
+    opacity: 1;
+}
+
+/* BOTÃO MENU 3 LINHAS */
+.menu-btn {
+    background: transparent;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.menu-btn:hover {
+    border-color: #ff3c00;
+    color: #ff3c00;
+}
+
+/* DROPDOWN DARK */
+.dropdown-dark {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.dropdown-dark .dropdown-item {
+    color: white;
+    border-radius: 8px;
+    padding: 8px 12px;
+    transition: 0.3s;
+}
+
+.dropdown-dark .dropdown-item:hover {
+    background: #ff3c00;
+    color: white;
+}
+
+.dropdown-dark {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 10px;
+    min-width: 220px;
+}
+
+.dropdown-dark .dropdown-item {
+    color: white;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.dropdown-dark .dropdown-item:hover {
+    background: linear-gradient(45deg, #c40000, #ff1e1e);
+    color: white;
+    transform: translateX(5px);
+}
+
+/* MENU EXPANDIDO VERMELHO */
+.menu-expandido {
+    background: linear-gradient(90deg, #c40000, #ff1e1e);
+    padding: 30px 0;
+    border-bottom: 3px solid #900;
+}
+
+.menu-item a {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: block;
+    padding: 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.menu-item a:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-3px);
+}
+
+.menu-lateral {
+    background: linear-gradient(180deg, #8b0000, #a52a2a);
+    color: white;
+    width: 320px;
+}
+
+.user-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.6);
+}
+
+.menu-link {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.menu-link:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(4px);
+}
+
+/* BOTÃO SAIR */
+.sair-btn {
+    background: rgba(0,0,0,0.2);
+}
+
+.sair-btn:hover {
+    background: rgba(0,0,0,0.35);
+}
